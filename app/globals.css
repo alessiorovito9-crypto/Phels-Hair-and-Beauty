@@ -1,0 +1,62 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream-50 text-charcoal-800 font-sans antialiased;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-serif tracking-tight;
+  }
+
+  ::selection {
+    @apply bg-blush-200 text-charcoal-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-charcoal-800 px-7 py-3.5 text-sm font-medium tracking-wide text-cream-50 shadow-soft transition-all duration-300 hover:bg-charcoal-900 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold-gradient px-7 py-3.5 text-sm font-medium tracking-wide text-white shadow-soft transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-charcoal-800/20 bg-white/60 px-7 py-3.5 text-sm font-medium tracking-wide text-charcoal-800 backdrop-blur transition-all duration-300 hover:bg-white hover:shadow-soft hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:ring-offset-2;
+  }
+
+  .section-title {
+    @apply font-serif text-4xl md:text-5xl font-medium text-charcoal-900 leading-tight;
+  }
+
+  .section-subtitle {
+    @apply text-charcoal-700/80 mt-4 text-base md:text-lg max-w-2xl mx-auto leading-relaxed;
+  }
+
+  .eyebrow {
+    @apply text-xs uppercase tracking-[0.25em] text-gold-600 font-medium;
+  }
+
+  .container-narrow {
+    @apply mx-auto max-w-6xl px-5 sm:px-8;
+  }
+}
+
+/* Reveal animation for scroll-into-view elements */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
